@@ -12,7 +12,9 @@ const servicios = [
 
 // Dibuja la lista de servicios dentro del contenedor indicado
 function mostrarServicios(lista, contenedor) {
-  contenedor.innerHTML = "";
+  while (contenedor.firstChild) {
+    contenedor.removeChild(contenedor.firstChild);
+  }
   lista.forEach(function (servicio) {
     const item = document.createElement("li");
     item.textContent = servicio;
